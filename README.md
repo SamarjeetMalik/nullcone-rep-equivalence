@@ -16,6 +16,7 @@ code/                    numerical checks (Python, NumPy/SciPy); run from anywhe
 results/                 shipped outputs of the scripts (JSON or captured standard output)
   independent_checks/    outputs of code/independent_checks/
 figures/                 figure scripts, the vendored style helper plot_style.py, figure data and the figure PDFs
+  manuscripts/           the versions of five figures as printed in the two manuscripts
 explorer/index.html      self-contained interactive page: move epsilon and every closed-form slope, weight and bound re-reads
 reproduce_fast.py        re-runs all fast checks in a temporary copy and compares them with results/
 requirements.txt         pinned versions used for the shipped results
@@ -178,6 +179,16 @@ python figures/make_figures2.py        # fig_hs, fig_ck, fig_spike, fig_pswitch,
 | `fig_pswitch.pdf` | where boundedness switches for weights vanishing like |phi|^p ([companion paper]) | `results/clock_glue_powers.txt` |
 | `fig_ck.pdf`, `fig_spike.pdf` | the J_K point-split constant under each regulator, and why smearing in the clock coordinate shifts it ([companion paper], Lemma L) | `results/jk_shapes_*.txt`, `results/jk_phismear_predict.txt`, and values quoted from [main paper] (marked `SRC` in the script) |
 | `fig_shapes.pdf` | the non-Gaussian mollifier shape test ([companion paper], appendix) | `results/jk_shapes_*.txt` |
+
+### Versions printed in the manuscripts
+
+Five figures were redrawn for the manuscripts with the same data; only text sizes and labels differ (for example "cut side" for "eps side", and legends without lemma numbers). The scripts in `figures/manuscripts/` reproduce the printed versions exactly (checked pixel by pixel against the manuscript PDFs):
+
+```
+python figures/manuscripts/paper/make_fig_hs.py         # fig_hs as printed in [main paper]
+python figures/manuscripts/companion/make_fig_ck.py     # fig_ck as printed in [companion paper]
+python figures/manuscripts/companion/make_fig_extra.py  # fig_spike, fig_flow, fig_shapes as printed in [companion paper]
+```
 
 A few plotted reference values are typed into `make_figures*.py` from the text of [companion paper]; each such value is marked `SRC` or "quoted" in the script, next to where it is used.
 
