@@ -1,0 +1,2 @@
+0.1 c= 0.06834630390102842  predicted increment per doubling c*ln2= 0.047374047850691034
+0.3 c= 0.022398125251447864  predicted increment per doubling c*ln2= 0.015525197367869602

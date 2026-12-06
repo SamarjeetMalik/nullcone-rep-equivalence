@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glue-point ε explorer</title>
+<!-- Self-contained: no external requests. Fonts fall back to the system sans-serif if Space Grotesk / Inter are not installed. -->
+<style>
+/* VOICE work: a technical companion to a maths-physics note, read by collaborators
+   IDEA an engineering datasheet for one parameter: turn the ε dial, every formula and curve re-reads
+   PICTURE the glued map θ→φ with its two one-sided slopes, beside the clock's weight and the λ₊ band
+   COLOUR white ground, ink strip; paper's meanings: blue Ξ/J_K, orange clock, green J_s, grey references
+   TYPE Space Grotesk 600 for titles and figures, Inter for text
+   LAYOUT laptop: title strip with slider, three charts in a row, readout table below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#16181d,#e9eaee);--mute:light-dark(#5d6069,#a3a6b0);--rule:light-dark(#e3e4e8,#2a2d35);--panel:light-dark(#f6f7f9,#171a20);--strip:light-dark(#16181d,#05070a);--blue:#2a78d6;--orange:#eb6834;--green:#1baf7a;--grey:#8b8a84}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.strip{background:var(--strip);color:#f3f4f6;padding:22px max(5vw,16px) 20px}
+.strip h1{font:600 clamp(28px,3.6vw,44px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.strip p{margin:0;color:#c9ccd3;max-width:70ch;font-size:15px}
+.dial{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:16px;max-width:900px}
+.dial label{font:600 18px "Space Grotesk",sans-serif}
+.dial output{font:600 clamp(26px,3vw,34px) "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#3a3f4a,#9aa1ad)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#3a3f4a,#9aa1ad)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--orange);margin-top:-9px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--orange)}
+input[type=range]:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.presets button{font:500 15px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #4a505c;background:transparent;color:#f3f4f6;cursor:pointer}
+.presets button:hover{border-color:#c9ccd3}.presets button[aria-pressed=true]{background:#f3f4f6;color:#16181d}
+.band{padding:clamp(22px,3vw,40px) max(5vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1240px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 14px 10px}
+.card h2{font:600 17px/1.25 "Space Grotesk",sans-serif;margin:0 0 2px}
+.card .sub{color:var(--mute);font-size:13.5px;margin:0 0 6px}
+.fig{position:relative;height:270px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.wide{max-width:1240px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13.5px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.k{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.note{color:var(--mute);font-size:14px;max-width:70ch}
+.note p{margin:0 0 10px}
+h3{font:600 20px/1.2 "Space Grotesk",sans-serif;margin:0 0 10px}
+.scroll{overflow-x:auto}
+.status{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--rule);color:var(--mute);white-space:nowrap}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid .card:last-child{grid-column:1/-1}.wide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.grid .card:last-child{grid-column:auto}.dial{grid-template-columns:minmax(0,1fr) auto}.dial label{grid-column:1/-1}table{font-size:13.5px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.fig path.live{transition:d .15s}}
+</style>
+</head>
+<body>
+<header class="strip">
+<h1>Glue-point ε explorer</h1>
+<p>Companion to the note on footnote 25 of arXiv:2611.34924. Move ε, the ratio of the outer cut to the corner, and every slope, weight and bound below re-reads. Closed forms are exact; the two measured values of c<sub>K</sub> exist only at ε = 0.1 and 0.3.</p>
+<div class="dial">
+<label for="eps">ε</label>
+<input id="eps" type="range" min="0" max="1000" step="1" value="500" aria-label="epsilon, logarithmic slider">
+<output id="epsOut" for="eps">0.100</output>
+</div>
+<div class="presets" id="presets"></div>
+</header>
+
+<section class="band">
+<div class="grid">
+<div class="card"><h2>The corner the gluing makes</h2><p class="sub">θ ↦ φ(θ): flat coordinate of J<sub>v</sub> to that of J<sub>s</sub></p><div class="fig"><svg id="g1" role="img" aria-label="map from theta to phi with one-sided slopes"></svg></div></div>
+<div class="card"><h2>The clock's weight jumps</h2><p class="sub">a(φ) on the glued circle; 0 at the corner side</p><div class="fig"><svg id="g2" role="img" aria-label="clock weight a of phi"></svg></div></div>
+<div class="card"><h2>The share λ₊ for even mollifiers</h2><p class="sub">Lemma L's exact range, against ε (log scale)</p><div class="fig"><svg id="g3" role="img" aria-label="Lemma L band for lambda plus"></svg></div></div>
+</div>
+
+<div class="wide">
+<div>
+<h3>Readout at this ε</h3>
+<div class="scroll"><table id="tab"><thead><tr><th>Quantity</th><th>Formula</th><th style="text-align:right">Value</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="note">
+<h3>How to read it</h3>
+<p><span class="k" style="background:var(--green)"></span>The map to J<sub>s</sub>'s coordinate is smooth on the interval, but its two end slopes differ by the factor ε. On the glued circle that is a corner, and the corner theorem of Del Vecchio, Iovieno and Tanimoto (arXiv:1811.04501, prior work) makes J<sub>s</sub> and J<sub>v</sub> inequivalent whenever ε ≠ 1.</p>
+<p><span class="k" style="background:var(--orange)"></span>The clock's weight jumps from π/(2ε) to 0 at the glue point. That jump is what makes the normal-ordered clock unbounded below.</p>
+<p><span class="k" style="background:var(--blue)"></span>ω<sub>K</sub>'s energy density relative to J<sub>s</sub> has a point mass m at the same point. Smearing in the clock's coordinate moves c<sub>K</sub> by m·ã(0⁺)(λ₊ − ½). For even mollifiers Lemma L pins λ₊ inside the band, so the shift lies in the interval shown.</p>
+<p><span class="status">AI-checked only</span> No human has checked these results. κ = 1 throughout.</p>
+</div>
+</div>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const PI = Math.PI;
+const EMIN = 0.02, EMAX = 0.9;
+const toEps = t => EMIN * Math.pow(EMAX / EMIN, t / 1000);
+const toT = e => 1000 * Math.log(e / EMIN) / Math.log(EMAX / EMIN);
+// Measured values ([companion paper]): kinetic c_psi, Gaussian lambda_+, c_pot
+const MEAS = {
+  0.1: {cpsi: [0.52, 0.57], cpot: -0.251952, lamG: 1.521584, cphiG: [-0.43, -0.38]},
+  0.3: {cpsi: [0.0286, 0.0299], cpot: -0.013007, lamG: 0.951344, cphiG: [-0.00291, -0.00275]}
+};
+const PRE = [0.05, 0.1, 0.2, 0.3, 0.5];
+function lamRange(e) {
+  const r = 1 / e;
+  return [r * Math.log(r) / (2 * (r - 1)), r * Math.log(r) / (4 * (r - 1)) + r * Math.log((1 + r) / 2) / (2 * (r - 1))];
+}
+function model(e) {
+  const W = (1 / e ** 2 - 1) / 4, ell = 1 - e ** 2, m = -W * ell / (8 * PI ** 2), at = PI / (1 + e);
+  const [l0, l1] = lamRange(e);
+  return {e, al: 2 * e / (1 + e), be: 2 / (1 + e), W, ell, m, at, l0, l1, s0: m * at * (l1 - 0.5), s1: m * at * (l0 - 0.5), a0: PI / (2 * e)};
+}
+const fmt = (x, d = 4) => {
+  if (!isFinite(x)) return '—';
+  const a = Math.abs(x);
+  if (a !== 0 && (a < 1e-3 || a >= 1e4)) return x.toExponential(2).replace('e', '×10^').replace('^-', '^−');
+  return (x < 0 ? '−' : '') + a.toFixed(d);
+};
+function axes(W, H, M) {
+  return `<line x1="${M.l}" y1="${H - M.b}" x2="${W - M.r}" y2="${H - M.b}" stroke="var(--grey)"/><line x1="${M.l}" y1="${M.t}" x2="${M.l}" y2="${H - M.b}" stroke="var(--grey)"/>`;
+}
+function draw1(s, p) {
+  const W = s.clientWidth, H = s.clientHeight, M = {l: 34, r: 12, t: 10, b: 30};
+  const X = t => M.l + (W - M.l - M.r) * t / (2 * PI), Y = f => H - M.b - (H - M.t - M.b) * f / (2 * PI);
+  let d = '', id = '';
+  for (let i = 0; i <= 120; i++) {
+    const th = 2 * PI * i / 120, v = p.e + (1 - p.e) * th / (2 * PI), ph = 2 * PI * (v * v - p.e * p.e) / (1 - p.e * p.e);
+    d += (i ? 'L' : 'M') + X(th).toFixed(1) + ',' + Y(ph).toFixed(1);
+  }
+  const ta = Math.min(2 * PI / Math.max(p.al, 1e-9), 2.6), tb = 1.5;
+  const small = W < 300;
+  s.innerHTML = axes(W, H, M) +
+    `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(2 * PI)}" y2="${Y(2 * PI)}" stroke="var(--grey)" stroke-dasharray="4 3"/>` +
+    `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(ta)}" y2="${Y(p.al * ta)}" stroke="var(--ink)" stroke-dasharray="2 3"/>` +
+    `<line x1="${X(2 * PI - tb)}" y1="${Y(2 * PI - p.be * tb)}" x2="${X(2 * PI)}" y2="${Y(2 * PI)}" stroke="var(--ink)" stroke-dasharray="2 3"/>` +
+    `<path class="live" d="${d}" fill="none" stroke="var(--green)" stroke-width="3"/>` +
+    `<text x="${X(0.15)}" y="${Y(5.2)}">α/β = ε = ${p.e.toFixed(3)}</text>` +
+    `<text x="${X(2 * PI) - 4}" y="${Y(0.9)}" text-anchor="end">α = ${p.al.toFixed(3)}</text>` +
+    `<text x="${X(2 * PI) - 4}" y="${Y(1.9)}" text-anchor="end">β = ${p.be.toFixed(3)}</text>` +
+    `<text x="${X(PI)}" y="${H - 8}" text-anchor="middle">θ${small ? '' : ' (flat in v)'}</text>` +
+    `<text x="12" y="${Y(PI)}" text-anchor="middle" transform="rotate(-90 12 ${Y(PI)})">φ</text>`;
+}
+function draw2(s, p) {
+  const W = s.clientWidth, H = s.clientHeight, M = {l: 40, r: 12, t: 14, b: 30};
+  const ymax = Math.min(p.a0 * 1.12, 90);
+  const X = f => M.l + (W - M.l - M.r) * f / (2 * PI), Y = a => H - M.b - (H - M.t - M.b) * Math.min(a, ymax) / ymax;
+  let d = '';
+  for (let i = 1; i <= 200; i++) {
+    const ph = 2 * PI * i / 200, v = p.e + (1 - p.e) * ph / (2 * PI), a = PI * (1 - v) / (2 * v * (1 - p.e));
+    d += (i > 1 ? 'L' : 'M') + X(ph).toFixed(1) + ',' + Y(a).toFixed(1);
+  }
+  s.innerHTML = axes(W, H, M) +
+    `<path class="live" d="M${X(0)},${Y(Math.min(p.a0, ymax))}${d.replace(/^M/, 'L')}" fill="none" stroke="var(--orange)" stroke-width="3"/>` +
+    `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(p.a0)}" stroke="var(--grey)" stroke-dasharray="2 3"/>` +
+    `<circle cx="${X(0)}" cy="${Y(p.a0)}" r="4.5" fill="var(--panel)" stroke="var(--orange)" stroke-width="2"/>` +
+    `<circle cx="${X(2 * PI)}" cy="${Y(0)}" r="4.5" fill="var(--panel)" stroke="var(--orange)" stroke-width="2"/>` +
+    `<text x="${X(0) + 10}" y="${Y(p.a0) + 4}">a(0⁺) = π/(2ε) = ${p.a0.toFixed(2)}</text>` +
+    `<text x="${X(2 * PI) - 4}" y="${Y(0) - 10}" text-anchor="end">a(2π⁻) = 0</text>` +
+    `<text x="${X(PI)}" y="${H - 8}" text-anchor="middle">φ (clock coordinate)</text>`;
+}
+function draw3(s, p) {
+  const W = s.clientWidth, H = s.clientHeight, M = {l: 38, r: 12, t: 12, b: 30};
+  const lx = e => Math.log(EMAX / e) / Math.log(EMAX / EMIN);
+  const X = e => M.l + (W - M.l - M.r) * lx(e), YM = 2.8, Y = l => H - M.b - (H - M.t - M.b) * (l - 0.4) / (YM - 0.4);
+  let up = '', lo = '';
+  for (let i = 0; i <= 120; i++) {
+    const e = EMAX * Math.pow(EMIN / EMAX, i / 120), [a, b] = lamRange(e);
+    up += (i ? 'L' : 'M') + X(e).toFixed(1) + ',' + Y(b).toFixed(1);
+    lo = 'L' + X(e).toFixed(1) + ',' + Y(a).toFixed(1) + lo;
+  }
+  let pts = '';
+  for (const k of [0.1, 0.3]) pts += `<circle cx="${X(k)}" cy="${Y(MEAS[k].lamG)}" r="4" fill="var(--ink)"/>`;
+  const ticks = [0.5, 0.2, 0.1, 0.05, 0.02].map(e => `<text x="${X(e)}" y="${H - 12}" text-anchor="middle">${W < 300 && e === 0.05 ? '' : e}</text>`).join('');
+  s.innerHTML = axes(W, H, M) +
+    `<path d="${up}${lo}Z" fill="var(--orange)" fill-opacity=".18" stroke="var(--orange)"/>` +
+    `<line x1="${M.l}" y1="${Y(0.5)}" x2="${W - M.r}" y2="${Y(0.5)}" stroke="var(--grey)" stroke-dasharray="4 3"/>` +
+    `<text x="${W - M.r - 4}" y="${Y(0.5) - 6}" text-anchor="end">½: no shift</text>` + pts +
+    `<line x1="${X(p.e)}" y1="${M.t}" x2="${X(p.e)}" y2="${H - M.b}" stroke="var(--orange)" stroke-width="2"/>` +
+    `<text x="${M.l + 6}" y="${M.t + 14}">dots: Gaussian, ε = 0.1, 0.3</text>` + ticks;
+}
+function table(p) {
+  const near = [0.1, 0.3].find(k => Math.abs(p.e - k) < 0.0025);
+  const rows = [
+    ['green', 'Slope at θ = 0⁺', 'α = 2ε/(1+ε)', fmt(p.al)],
+    ['green', 'Slope at θ = 2π⁻', 'β = 2/(1+ε)', fmt(p.be)],
+    ['orange', 'Clock weight, v = ε side', 'a(0⁺) = π/(2ε)', fmt(p.a0, 3)],
+    ['orange', 'Clock weight in ψ, v = ε side', 'ã(0⁺) = π/(1+ε)', fmt(p.at)],
+    ['blue', 'Point mass at the glue point', 'm = −Wℓ/(8π²κ), W = (ε⁻²−1)/4, ℓ = 1−ε²', fmt(p.m)],
+    ['blue', 'Lemma L range of λ₊ (open)', 'r ln r/(2(r−1)) … , r = 1/ε', fmt(p.l0) + ' … ' + fmt(p.l1)],
+    ['blue', 'Shift of c_K, φ- vs ψ-smearing', 'm·ã(0⁺)(λ₊ − ½)', fmt(p.s0) + ' … ' + fmt(p.s1)],
+  ];
+  if (near) {
+    const q = MEAS[near], c0 = q.cpsi[0] + q.cpot + p.s0, c1 = q.cpsi[1] + q.cpot + p.s1;
+    rows.push(['grey', `Measured c_ψ (kinetic), ε = ${near}`, 'mode sums, extrapolated', fmt(q.cpsi[0]) + ' … ' + fmt(q.cpsi[1])]);
+    rows.push(['grey', 'c_K for even φ-mollifiers', 'c_ψ + c_pot + shift', fmt(c0, 3) + ' … ' + fmt(c1, 3)]);
+  } else {
+    rows.push(['grey', 'Measured c_K', 'computed only at ε = 0.1 and 0.3', 'pick a preset']);
+  }
+  $('tab').tBodies[0].innerHTML = rows.map(r => `<tr><td><span class="k" style="background:var(--${r[0]})"></span>${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('');
+}
+let cur = 0.1;
+function render() {
+  const p = model(cur);
+  $('epsOut').textContent = cur.toFixed(3);
+  draw1($('g1'), p); draw2($('g2'), p); draw3($('g3'), p); table(p);
+  for (const b of document.querySelectorAll('#presets button')) b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.e - cur) < 1e-9));
+}
+$('presets').innerHTML = PRE.map(e => `<button type="button" data-e="${e}" aria-pressed="false">ε = ${e}</button>`).join('');
+$('presets').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  cur = +b.dataset.e; $('eps').value = String(Math.round(toT(cur))); render();
+});
+$('eps').addEventListener('input', ev => { cur = +toEps(+ev.target.value).toFixed(4); render(); });
+$('eps').value = String(Math.round(toT(cur)));
+const ro = new ResizeObserver(() => render());
+for (const id of ['g1', 'g2', 'g3']) ro.observe($(id));
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+eps=0.1 T=6 h=0.02: min lam=0.364160  max lam=1.000000
+eps=0.1 T=12 h=0.02: min lam=0.311283  max lam=1.000000
+eps=0.1 T=24 h=0.02: min lam=0.283623  max lam=1.000000
+eps=0.1 T=12 h=0.01: min lam=0.311209  max lam=1.000000
+eps=0.3 T=6 h=0.02: min lam=0.590467  max lam=1.000000
+eps=0.3 T=12 h=0.02: min lam=0.527164  max lam=1.000000
+eps=0.3 T=24 h=0.02: min lam=0.495025  max lam=1.000000
+eps=0.3 T=12 h=0.01: min lam=0.527155  max lam=1.000000
+eps=0.01 T=6 h=0.02: min lam=0.163249  max lam=1.000000
+eps=0.01 T=12 h=0.02: min lam=0.133699  max lam=1.000000
+eps=0.01 T=24 h=0.02: min lam=0.117215  max lam=1.000000
+eps=0.01 T=12 h=0.01: min lam=0.131458  max lam=1.000000

@@ -1,0 +1,7 @@
+1. v3 integrand - (x'^2/v - x^2/v^3)/4 - d/dv(-x^2/(4v^2)): 0
+2. per-ds integrand minus [1/2 xdot^2 - 1/8 x^2/s^2]: 0
+3. canonical-x integrand - [1/2 s ydot^2] - d/ds(y^2/4): 0
+4. Omega density in y minus s(y1'y2 - y2'y1): 0
+5a. (sqrt(rho)p1)'sqrt(rho)p2 - (..) - rho(p1'p2-p2'p1): 0
+5b. coefficient of psi'^2 in w*phi'^2: w(s)/rho(s)
+6. boundary terms: -x^2/(4v^2) and y^2/4 = x^2/(4s) both vanish where x=0 (s>0 on [eps^2,1]).

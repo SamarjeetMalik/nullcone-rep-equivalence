@@ -1,0 +1,7 @@
+# Versions used to produce the shipped results (Python 3.12.16).
+# Other recent versions are expected to work; results should agree to the printed precision.
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2   # figures only
+sympy==1.14.0        # code/logs_identity_check.py only
+mpmath==1.4.1        # dependency of sympy

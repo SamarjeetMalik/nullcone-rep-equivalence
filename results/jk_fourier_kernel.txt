@@ -1,0 +1,22 @@
+W = int w ds = 24.7500
+pair block  Gh(n, -n2) * (n + n2):
+  n=1    n2=1    +0.00420+0.20120j
+  n=5    n2=5    -0.31512+0.63694j
+  n=20   n2=20   -1.12969+0.86686j
+  n=50   n2=50   -1.66505+0.65295j
+  n=100  n2=100  -1.87425+0.41037j
+  n=200  n2=200  -1.94730+0.22453j
+  n=10   n2=100  -1.03264+0.74296j
+  n=100  n2=10   -1.03267+0.74298j
+  n=30   n2=250  -1.59555+0.60751j
+  n=250  n2=30   -1.59583+0.60763j
+number block Gh(n, n2):
+  n=1    n2=1    +6.176e-03-2.356e-20j   n*n2*|G| = 6.176e-03
+  n=20   n2=20   +1.497e-03-8.087e-22j   n*n2*|G| = 5.989e-01
+  n=100  n2=100  +1.800e-04-1.023e-21j   n*n2*|G| = 1.800e+00
+  n=250  n2=250  +4.285e-05-1.326e-22j   n*n2*|G| = 2.678e+00
+  n=20   n2=21   +1.458e-03-1.073e-05j   n*n2*|G| = 6.124e-01
+  n=100  n2=110  +1.675e-04-8.714e-07j   n*n2*|G| = 1.842e+00
+  n=100  n2=200  +1.040e-04-2.927e-06j   n*n2*|G| = 2.080e+00
+# A 'larger n' block appended here earlier came from an ad hoc run with a defect and is withdrawn;
+# an independent direct series evaluation (not part of this release) gives -1.9601, -1.9566, -1.9540 at n = 800, 1600, 3200.

@@ -1,0 +1,3 @@
+check r=1: lam_+ grid 0.500000, quad 0.500000, lam_- quad 0.500000 (expect 0.5)
+eps=0.1: r=10.0000  lam_+ grid 1.521587 quad 1.521584  lam_- 0.103684  m=-0.310328  atil(0+)=2.85599  predicted shift (clock) = -0.90542;  shift for a weight continuous at glue = -0.1940 x b(glue)
+eps=0.3: r=3.3333  lam_+ grid 0.951346 quad 0.951344  lam_- 0.230585  m=-0.029133  atil(0+)=2.41661  predicted shift (clock) = -0.03178;  shift for a weight continuous at glue = -0.0053 x b(glue)

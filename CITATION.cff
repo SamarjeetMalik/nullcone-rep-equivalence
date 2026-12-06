@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the papers listed under references and this software record."
+title: "Numerical checks for reference states in linearised null-cone gravity"
+type: software
+authors:
+  - family-names: "Malik"
+    given-names: "Samarjeet"
+    affiliation: "Ashoka University"
+version: "1.0.0"
+date-released: "2026-12-06"
+repository-code: "https://github.com/SamarjeetMalik/nullcone-rep-equivalence"
+license: MIT
+keywords:
+  - quantum field theory
+  - null cone
+  - Bogoliubov transformations
+  - unitary equivalence
+  - Shale criterion
+references:
+  - type: unpublished
+    title: "Inequivalent Gaussian states on the incoming algebra of null-cone gravity at linear order"
+    authors:
+      - family-names: "Malik"
+        given-names: "Samarjeet"
+    year: 2026
+    notes: "In preparation."
+  - type: unpublished
+    title: "The clock of a null-cone quantisation of gravity at linear order: a one-way flow and no lower bound"
+    authors:
+      - family-names: "Malik"
+        given-names: "Samarjeet"
+    year: 2026
+    notes: "In preparation."

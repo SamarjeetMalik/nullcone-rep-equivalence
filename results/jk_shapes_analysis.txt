@@ -1,0 +1,26 @@
+
+=== eps = 0.3  (m atil(0+) = -0.07040) ===
+psi  Gauss  last resolved h=0.003125 c=+0.027684  limit est. +0.02935 .. +0.03014
+psi  A      last resolved h=0.00625  c=+0.028168  limit est. +0.02924 .. +0.02977
+psi  B      last resolved h=0.0125   c=+0.025608  limit est. +0.03034 .. +0.03162
+psi  C      last resolved h=0.025    c=+0.025342  limit est. +0.03063 .. +0.03158
+psi limits, all shapes and estimators: +0.02924 .. +0.03162
+phi  Gauss  last resolved h=0.003125 c=-0.002529  limit est. -0.00291 .. -0.00279   predicted -0.00254 .. -0.00016 (shift -0.03178)
+phi  A      last resolved h=0.00625  c=-0.002636  limit est. -0.00325 .. -0.00285   predicted -0.00258 .. -0.00019 (shift -0.03181)
+phi  B      last resolved h=0.025    c=-0.004826  limit est. -0.00445 .. -0.00436   predicted -0.00463 .. -0.00224 (shift -0.03386)
+phi  C      last resolved h=0.025    c=-0.001079  limit est. -0.00401 .. -0.00146   predicted -0.00132 .. +0.00106 (shift -0.03056)
+phi B - A at equal h: 0.8: -0.00179, 0.4: -0.00265, 0.2: -0.00292, 0.1: -0.00281, 0.05: -0.00258, 0.025: -0.00238   predicted limit -0.00205
+phi C - A at equal h: 0.8: +0.00113, 0.4: +0.00131, 0.2: +0.00137, 0.1: +0.00139, 0.05: +0.00139, 0.025: +0.00137   predicted limit +0.00126
+
+=== eps = 0.1  (m atil(0+) = -0.88629) ===
+psi  Gauss  last resolved h=0.003125 c=+0.438964  limit est. +0.57034 .. +0.58807
+psi  A      last resolved h=0.003125 c=+0.489935  limit est. +0.53932 .. +0.55508
+psi  B      last resolved h=0.00625  c=+0.403961  limit est. +0.57206 .. +0.67855
+psi  C      last resolved h=0.0125   c=+0.397708  limit est. +0.56316 .. +0.71370
+psi limits, all shapes and estimators: +0.53932 .. +0.71370
+phi  Gauss  last resolved h=0.003125 c=-0.323130  limit est. -0.41782 .. -0.39483   predicted -0.36610 .. -0.19172 (shift -0.90542)
+phi  A      last resolved h=0.00625  c=-0.340181  limit est. -0.40417 .. -0.39685   predicted -0.36709 .. -0.19271 (shift -0.90641)
+phi  B      last resolved h=0.025    c=-0.317695  limit est. -0.51901 .. -0.42208   predicted -0.42172 .. -0.24734 (shift -0.96104)
+phi  C      last resolved h=0.025    c=-0.231154  limit est. -0.57261 .. -0.33080   predicted -0.32918 .. -0.15481 (shift -0.86851)
+phi B - A at equal h: 0.8: +0.00772, 0.4: +0.00108, 0.2: -0.00993, 0.1: -0.01857, 0.05: -0.02357, 0.025: -0.02740   predicted limit -0.05463
+phi C - A at equal h: 0.8: +0.02964, 0.4: +0.04657, 0.2: +0.05601, 0.1: +0.06011, 0.05: +0.06091, 0.025: +0.05914   predicted limit +0.03791

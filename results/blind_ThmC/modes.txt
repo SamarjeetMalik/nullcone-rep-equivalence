@@ -1,0 +1,10 @@
+eps=0.1 N=  25  Ks=5.436323e-03  sL=0.174572  KL=0.177077  formula_reldev=3.2e-14  k1=2.80092 kN-qN=-1.172e-01 pred=-1.576e-01
+eps=0.1 N=  50  Ks=5.685977e-03  sL=0.220638  KL=0.222502  formula_reldev=8.0e-14  k1=2.80092 kN-qN=-6.953e-02 pred=-7.878e-02
+eps=0.1 N= 100  Ks=5.793199e-03  sL=0.267476  KL=0.269023  formula_reldev=1.3e-11  k1=2.80092 kN-qN=-3.775e-02 pred=-3.939e-02
+eps=0.1 N= 200  Ks=5.833932e-03  sL=0.314626  KL=0.316042  formula_reldev=0.0e+00  k1=2.80092 kN-qN=-1.946e-02 pred=-1.970e-02
+eps=0.1 N= 400  Ks=5.848118e-03  sL=0.361901  KL=0.363269  formula_reldev=0.0e+00  k1=2.80092 kN-qN=-9.816e-03 pred=-9.848e-03
+eps=0.3 N=  25  Ks=6.092201e-04  sL=0.064664  KL=0.064788  formula_reldev=6.2e-14  k1=3.26543 kN-qN=-1.595e-02 pred=-1.609e-02
+eps=0.3 N=  50  Ks=6.167060e-04  sL=0.079940  KL=0.080040  formula_reldev=1.6e-13  k1=3.26543 kN-qN=-8.028e-03 pred=-8.046e-03
+eps=0.3 N= 100  Ks=6.192252e-04  sL=0.095347  KL=0.095437  formula_reldev=1.4e-10  k1=3.26543 kN-qN=-4.021e-03 pred=-4.023e-03
+eps=0.3 N= 200  Ks=6.200246e-04  sL=0.110814  KL=0.110902  formula_reldev=0.0e+00  k1=3.26543 kN-qN=-2.011e-03 pred=-2.012e-03
+eps=0.3 N= 400  Ks=6.202678e-04  sL=0.126311  KL=0.126397  formula_reldev=0.0e+00  k1=3.26543 kN-qN=-1.006e-03 pred=-1.006e-03

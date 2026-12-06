@@ -1,0 +1,8 @@
+sharp Fourier cutoff, M = 3000, grid 32768
+N = 400    c_kin = +0.458367
+N = 800    c_kin = +0.486189
+N = 1600   c_kin = +0.506094
+sharp Fourier cutoff, M = 3000, grid 65536
+N = 400    c_kin = +0.458205
+N = 800    c_kin = +0.485536
+N = 1600   c_kin = +0.503479

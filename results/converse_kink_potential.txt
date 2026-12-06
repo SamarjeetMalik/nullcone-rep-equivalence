@@ -1,0 +1,4 @@
+delta=0.2 N=200: kinetic spectral -0.4796 formula -0.4796 | potential +0.13081
+delta=0.1 N=300: kinetic spectral -1.0822 formula -1.0822 | potential +0.17610
+delta=0.05 N=400: kinetic spectral -2.2965 formula -2.2970 | potential +0.21183
+delta=0.025 N=600: kinetic spectral -4.7251 formula -4.7322 | potential +0.23720

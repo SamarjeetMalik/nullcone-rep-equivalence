@@ -1,0 +1,10 @@
+0.1 1 Var(a_k) * 4 pi kappa k / hbar = 1.0
+0.1 2 Var(a_k) * 4 pi kappa k / hbar = 1.0
+0.1 5 Var(a_k) * 4 pi kappa k / hbar = 1.0
+0.1 10 Var(a_k) * 4 pi kappa k / hbar = 1.0
+0.1 20 Var(a_k) * 4 pi kappa k / hbar = 0.999998
+0.3 1 Var(a_k) * 4 pi kappa k / hbar = 1.0
+0.3 2 Var(a_k) * 4 pi kappa k / hbar = 1.0
+0.3 5 Var(a_k) * 4 pi kappa k / hbar = 1.0
+0.3 10 Var(a_k) * 4 pi kappa k / hbar = 1.0
+0.3 20 Var(a_k) * 4 pi kappa k / hbar = 0.999998

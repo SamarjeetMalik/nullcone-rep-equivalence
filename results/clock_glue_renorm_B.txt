@@ -1,0 +1,16 @@
+B w=1.0 N=100 kin=-0.20781 full=-0.52832 (QEI bound kin -0.21563) minK 3.8e-01 3.5e-02
+B w=1.0 N=200 kin=-0.21164 full=-0.70796 (QEI bound kin -0.21563) minK 2.2e-01 1.4e-02
+B w=1.0 N=400 kin=-0.21361 full=-0.89505 (QEI bound kin -0.21563) minK 1.2e-01 5.4e-03
+B w=1.0 N=800 kin=-0.21462 full=-1.08488 (QEI bound kin -0.21563) minK 6.7e-02 2.2e-03
+B w=0.5 N=100 kin=-0.61039 full=-0.57334 (QEI bound kin -0.64103) minK 6.8e-01 1.2e-01
+B w=0.5 N=200 kin=-0.62523 full=-0.82595 (QEI bound kin -0.64103) minK 5.9e-01 5.0e-02
+B w=0.5 N=400 kin=-0.63302 full=-1.10563 (QEI bound kin -0.64103) minK 4.4e-01 2.1e-02
+B w=0.5 N=800 kin=-0.63700 full=-1.39938 (QEI bound kin -0.64103) minK 2.6e-01 8.8e-03
+B w=0.25 N=100 kin=-1.48257 full=-0.68662 (QEI bound kin -1.60091) minK 7.8e-01 3.1e-01
+B w=0.25 N=200 kin=-1.53897 full=-0.93556 (QEI bound kin -1.60091) minK 6.9e-01 1.6e-01
+B w=0.25 N=400 kin=-1.56922 full=-1.24829 (QEI bound kin -1.60091) minK 6.5e-01 7.3e-02
+B w=0.25 N=800 kin=-1.58491 full=-1.60548 (QEI bound kin -1.60091) minK 6.2e-01 3.3e-02
+B w=0.125 N=100 kin=-3.16634 full=-1.53760 (QEI bound kin -3.61446) minK 9.3e-01 5.6e-01
+B w=0.125 N=200 kin=-3.37509 full=-1.71834 (QEI bound kin -3.61446) minK 7.7e-01 3.5e-01
+B w=0.125 N=400 kin=-3.49017 full=-1.96529 (QEI bound kin -3.61446) minK 6.9e-01 2.0e-01
+B w=0.125 N=800 kin=-3.55112 full=-2.28941 (QEI bound kin -3.61446) minK 6.6e-01 1.1e-01

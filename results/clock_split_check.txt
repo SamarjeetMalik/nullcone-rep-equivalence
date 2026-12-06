@@ -1,0 +1,76 @@
+eps=0.1 N=40
+  Omega(1,v)+lv                           5.551e-16
+  Xi(v,v)                                 2.011e-14
+  Xi(1,1)-(eps^-2-1)/8                   -6.271e-13
+  |g0|_max                                8.911e-01
+  Om(g0,1)                                2.220e-16
+  Om(g0,v)                               -1.935e-15
+  Om(v,e-g0)                              1.000e+00
+  symplectic |Phi^T Om Phi - Om|          1.457e-15
+  Phi e - (e-g0)                          3.331e-15
+  Phi G - (G - Om(g0,G) v)                4.441e-16
+  Xi(G,1) (v3 split, nonzero)            -3.347e+00
+  Xi(e-g0, SG) (clock split)             -6.346e-13
+  Xi(v, SG)                              -7.592e-14
+  Om(e-g0, SG)                            5.657e-16
+  Om(v,SG)                               -1.427e-17
+  Xi(SG,SG2)-Xi(G,G2)                    -4.547e-13
+  g0 in W+prime: Om(g0,g0)               -3.649e-16
+  Om(v,g0)                                1.820e-15
+eps=0.1 N=80
+  Omega(1,v)+lv                           7.772e-16
+  Xi(v,v)                                 1.019e-12
+  Xi(1,1)-(eps^-2-1)/8                    1.279e-13
+  |g0|_max                                8.911e-01
+  Om(g0,1)                               -8.882e-16
+  Om(g0,v)                               -6.584e-16
+  Om(v,e-g0)                              1.000e+00
+  symplectic |Phi^T Om Phi - Om|          1.623e-15
+  Phi e - (e-g0)                          2.776e-15
+  Phi G - (G - Om(g0,G) v)                1.138e-15
+  Xi(G,1) (v3 split, nonzero)             4.028e+00
+  Xi(e-g0, SG) (clock split)              1.893e-14
+  Xi(v, SG)                               8.693e-13
+  Om(e-g0, SG)                            1.602e-15
+  Om(v,SG)                                1.640e-15
+  Xi(SG,SG2)-Xi(G,G2)                     0.000e+00
+  g0 in W+prime: Om(g0,g0)                1.088e-16
+  Om(v,g0)                                4.837e-16
+eps=0.3 N=40
+  Omega(1,v)+lv                          -6.661e-16
+  Xi(v,v)                                 5.120e-14
+  Xi(1,1)-(eps^-2-1)/8                   -6.994e-14
+  |g0|_max                                6.422e-01
+  Om(g0,1)                                0.000e+00
+  Om(g0,v)                                4.758e-16
+  Om(v,e-g0)                              1.000e+00
+  symplectic |Phi^T Om Phi - Om|          9.989e-16
+  Phi e - (e-g0)                          1.110e-15
+  Phi G - (G - Om(g0,G) v)                4.441e-16
+  Xi(G,1) (v3 split, nonzero)            -3.158e-01
+  Xi(e-g0, SG) (clock split)             -7.197e-13
+  Xi(v, SG)                              -1.274e-13
+  Om(e-g0, SG)                           -4.106e-16
+  Om(v,SG)                               -8.352e-16
+  Xi(SG,SG2)-Xi(G,G2)                     0.000e+00
+  g0 in W+prime: Om(g0,g0)                2.395e-16
+  Om(v,g0)                               -1.186e-16
+eps=0.3 N=80
+  Omega(1,v)+lv                          -5.551e-16
+  Xi(v,v)                                -1.651e-13
+  Xi(1,1)-(eps^-2-1)/8                    3.009e-13
+  |g0|_max                                6.422e-01
+  Om(g0,1)                               -1.221e-15
+  Om(g0,v)                                1.431e-15
+  Om(v,e-g0)                              1.000e+00
+  symplectic |Phi^T Om Phi - Om|          1.602e-15
+  Phi e - (e-g0)                          4.330e-15
+  Phi G - (G - Om(g0,G) v)                7.772e-16
+  Xi(G,1) (v3 split, nonzero)             3.941e-01
+  Xi(e-g0, SG) (clock split)              4.574e-13
+  Xi(v, SG)                              -1.456e-13
+  Om(e-g0, SG)                            7.625e-15
+  Om(v,SG)                               -2.006e-15
+  Xi(SG,SG2)-Xi(G,G2)                    -1.819e-12
+  g0 in W+prime: Om(g0,g0)                1.712e-16
+  Om(v,g0)                               -3.839e-16

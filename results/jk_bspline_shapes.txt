@@ -1,0 +1,11 @@
+A: mass 1.000000, max |FT - rhohat| on k in [0,40]: 3.74e-15
+B: mass 1.000000, max |FT - rhohat| on k in [0,40]: 2.49e-13
+C: mass 1.000000, max |FT - rhohat| on k in [0,40]: 3.05e-13
+eps=0.1 shape A: lambda_+ = 1.5223  predicted shift = -0.9060
+eps=0.1 shape B: lambda_+ = 1.5838  predicted shift = -0.9605
+eps=0.1 shape C: lambda_+ = 1.4794  predicted shift = -0.8680
+eps=0.1 Gaussian: lambda_+ = 1.521584  predicted shift = -0.9054
+eps=0.3 shape A: lambda_+ = 0.9516  predicted shift = -0.0318
+eps=0.3 shape B: lambda_+ = 0.9806  predicted shift = -0.0338
+eps=0.3 shape C: lambda_+ = 0.9337  predicted shift = -0.0305
+eps=0.3 Gaussian: lambda_+ = 0.951344  predicted shift = -0.0318

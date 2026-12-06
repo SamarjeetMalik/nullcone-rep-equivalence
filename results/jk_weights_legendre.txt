@@ -1,0 +1,3 @@
+Legendre K=300 b=1: +0.042388 | b=1-cos: +0.000872 | b=step-like atil: +0.166109 | b=psi/2pi (jump 0->1): -0.020852
+Legendre K=600 b=1: +0.042389 | b=1-cos: +0.000972 | b=step-like atil: +0.165752 | b=psi/2pi (jump 0->1): -0.020773
+Legendre K=1200 b=1: +0.042545 | b=1-cos: +0.001022 | b=step-like atil: +0.165890 | b=psi/2pi (jump 0->1): -0.020689

@@ -1,0 +1,21 @@
+Part 1: eta = s + 0.3 sin(s - 1.0); RHS = int atil t_v = -0.00181856
+  h = 0.1    LHS = -0.00169094   LHS - RHS = +1.28e-04
+  h = 0.03   LHS = -0.00178426   LHS - RHS = +3.43e-05
+  h = 0.01   LHS = -0.00180752   LHS - RHS = +1.10e-05
+  h = 0.003  LHS = -0.00181530   LHS - RHS = +3.26e-06
+  h = 0.001  LHS = -0.00181746   LHS - RHS = +1.09e-06
+  control: same vector state normal-ordered against omega_v instead of omega_s, h = 0.001: -539.4549 (h-dependent, not a limit)
+K = 0.38382, theta = 1.0422
+clock in J_v frame (jump pi/(2eps) -> 0) | d=0.2: E=-0.4796 d=0.1: E=-1.0822 d=0.05: E=-2.2970 d=0.025: E=-4.7322 d=0.0125: E=-9.6054
+clock in J_s frame (jump pi/(1+eps) -> 0) | d=0.2: E=-0.0895 d=0.1: E=-0.2001 d=0.05: E=-0.4215 d=0.025: E=-0.8646 d=0.0125: E=-1.7508
+right ~ phi^0.5, left ~ |phi| (finite flow time right) | d=0.2: E=-0.0050 d=0.1: E=-0.0099 d=0.05: E=-0.0170 d=0.025: E=-0.0270 d=0.0125: E=-0.0411
+control: a = 1 (bounded) | d=0.2: E=+0.0161 d=0.1: E=+0.0288 d=0.05: E=+0.0541 d=0.025: E=+0.1048 d=0.0125: E=+0.2063
+control: |phi| both sides (log, not covered) | d=0.2: E=+0.0102 d=0.1: E=+0.0103 d=0.05: E=+0.0104 d=0.025: E=+0.0104 d=0.0125: E=+0.0104
+
+Part 2: kink family relative to omega_s (J_s), corrected weight
+  int |Ptil| dpsi = 12.375000;  int |P| dphi = 12.375000
+  delta = 0.2     kinetic -0.0885   potential +0.0553   total -0.0332   (eta' in [0.606, 1.187])
+  delta = 0.1     kinetic -0.1982   potential +0.0930   total -0.1051   (eta' in [0.605, 1.186])
+  delta = 0.05    kinetic -0.4190   potential +0.1371   total -0.2819   (eta' in [0.605, 1.185])
+  delta = 0.025   kinetic -0.8617   potential +0.1804   total -0.6813   (eta' in [0.605, 1.185])
+  delta = 0.0125  kinetic -1.7477   potential +0.2171   total -1.5306   (eta' in [0.605, 1.185])
